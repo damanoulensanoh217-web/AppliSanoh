@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appli de Sanoh</title>
+    <link rel="manifest" href="manifest.json">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #0f172a, #2563eb);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            width: 100%;
+            max-width: 400px;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        h1 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #64748b;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 15px;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            background: #2563eb;
+            color: white;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #resultat {
+            margin-top: 25px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #16a34a;
+        }
+
+        .footer {
+            margin-top: 25px;
+            font-size: 13px;
+            color: #64748b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Appli de Sanoh</h1>
+
+        <p>Découvrez votre âge en quelques secondes.</p>
+
+        <input
+            type="number"
+            id="birthyear"
+            placeholder="Votre année de naissance"
+        >
+
+        <button onclick="calculerAge()">Calculer mon âge</button>
+
+        <div id="resultat"></div>
+
+        <div class="footer">
+            Merci d'utiliser l'appli de Sanoh
+        </div>
+
+    </div>
+
+    <script>
+        function calculerAge() {
+
+            let birthyear = Number(document.getElementById("birthyear").value);
+            let yearactu = new Date().getFullYear();
+            let age = yearactu - birthyear;
+
+            if (birthyear <= 0 || birthyear > yearactu) {
+                document.getElementById("resultat").innerHTML =
+                    "Veuillez entrer une année valide.";
+                return;
+            }
+
+            document.getElementById("resultat").innerHTML =
+                "Votre âge est : " + age + " ans";
+        }
+    </script>
+<script>
+    if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+            navigator.serviceWorker.register("./sw.js")
+                .then(() => console.log("Application prête"))
+                .catch(error => console.log("Erreur :", error));
+        });
+    }
+</script>
+</body>
+</html>
